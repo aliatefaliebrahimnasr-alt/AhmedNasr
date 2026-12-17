@@ -1,0 +1,59 @@
+{
+  "rules": {
+    "ahmed_nasr_v4": {
+      ".read": "auth != null && auth.uid === 'PUT_ADMIN_UID_HERE'",
+      ".write": "auth != null && auth.uid === 'PUT_ADMIN_UID_HERE'",
+      "services": {
+        ".read": true
+      },
+      "stats": {
+        ".read": true
+      },
+      "portfolio": {
+        ".read": true
+      },
+      "reviews": {
+        ".read": true
+      },
+      "telegram": {
+        ".read": true
+      },
+      "lines": {
+        ".read": true
+      },
+      "settings": {
+        ".read": true
+      },
+      "payments": {
+        ".read": true
+      },
+      "orders": {
+        "$orderId": {
+          ".write": "!data.exists() && $orderId.matches(/^[-A-Za-z0-9_]{20}$/)",
+          ".validate": "newData.hasChildren(['name','phone','service','details','status','date'])",
+          "name": {
+            ".validate": "newData.isString() && newData.val().length > 0 && newData.val().length <= 200"
+          },
+          "phone": {
+            ".validate": "newData.isString() && newData.val().length > 0 && newData.val().length <= 100"
+          },
+          "service": {
+            ".validate": "newData.isString() && newData.val().length > 0 && newData.val().length <= 300"
+          },
+          "details": {
+            ".validate": "newData.isString() && newData.val().length > 0 && newData.val().length <= 4000"
+          },
+          "status": {
+            ".validate": "newData.isString() && (newData.val() === 'جديد' || (auth != null && auth.uid === 'PUT_ADMIN_UID_HERE'))"
+          },
+          "date": {
+            ".validate": "newData.isString() && newData.val().length <= 100"
+          },
+          "$other": {
+            ".validate": false
+          }
+        }
+      }
+    }
+  }
+}
